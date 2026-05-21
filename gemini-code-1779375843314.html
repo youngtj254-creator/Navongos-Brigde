@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navongo's Bridge | Cross-Border Dropshipping Hub</title>
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts & Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            grey: '#2D3134',
+                            tiffany: '#00A896',
+                            tiffanyDark: '#008475',
+                            darkbg: '#121212',
+                            darkcard: '#1E1E1E',
+                            lightbg: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Custom Transitions */
+        * { transition: background-color 0.3s ease, border-color 0.3s ease; }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glassmorphism {
+            background: rgba(30, 30, 30, 0.8);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #00A896; border-radius: 10px; }
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9999; display: none;
+        }
+    </style>
+</head>
+<body class="bg-brand-lightbg text-brand-grey font-sans antialiased dark:bg-brand-darkbg dark:text-gray-100 min-h-screen flex flex-col">
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ================= AUTH SCREEN GATE ================= -->
+    <div id="auth-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md">
+        <div class="bg-white dark:bg-brand-darkcard w-full max-w-lg mx-4 rounded-2xl shadow-2xl border border-gray-100 dark:border-zinc-800 overflow-hidden flex flex-col max-h-[90vh]">
+            <!-- Header Section -->
+            <div class="p-6 bg-brand-grey text-white relative flex flex-col items-center border-b border-brand-tiffany/20">
+                <div class="flex items-center gap-2 mb-2">
+                    <i data-lucide="merge" class="w-8 h-8 text-brand-tiffany animate-pulse"></i>
+                    <span class="text-2xl font-extrabold tracking-wider">NAVONGO'S <span class="text-brand-tiffany">BRIDGE</span></span>
+                </div>
+                <p class="text-xs text-gray-400 font-light tracking-widest uppercase">Global Dropshipping Link</p>
+            </div>
+
+            <div class="p-6 overflow-y-auto flex-1">
+                <!-- Tab Switching -->
+                <div class="flex border-b border-gray-200 dark:border-zinc-700 mb-6">
+                    <button id="tab-signin" onclick="switchAuthTab('signin')" class="w-1/2 pb-3 font-semibold text-center border-b-2 border-brand-tiffany text-brand-tiffany">Sign In</button>
+                    <button id="tab-signup" onclick="switchAuthTab('signup')" class="w-1/2 pb-3 font-semibold text-center border-b-2 border-transparent text-gray-400 hover:text-brand-grey dark:hover:text-white">Sign Up</button>
+                </div>
+
+                <!-- Native Input System Form -->
+                <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">Email Address</label>
+                        <div class="relative">
+                            <i data-lucide="mail" class="w-4 h-4 absolute left-3 top-3.5 text-gray-400"></i>
+                            <input type="email" required placeholder="name@domain.com" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-700 bg-transparent focus:outline-none focus:border-brand-tiffany" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">Mobile Phone Connection</label>
+                        <div class="flex gap-2">
+                            <select class="px-2 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-700 bg-transparent text-sm focus:outline-none focus:border-brand-tiffany">
+                                <option value="+254">+254 🇰🇪</option>
+                                <option value="+1">+1 🇺🇸</option>
+                                <option value="+44">+44 🇬🇧</option>
+                                <option value="+86">+86 🇨🇳</option>
+                            </select>
+                            <div class="relative flex-1">
+                                <i data-lucide="phone" class="w-4 h-4 absolute left-3 top-3.5 text-gray-400"></i>
+                                <input type="tel" placeholder="712345678" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-700 bg-transparent focus:outline-none focus:border-brand-tiffany" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">Secure Password</label>
+                        <div class="relative">
+                            <i data-lucide="lock" class="w-4 h-4 absolute left-3 top-3.5 text-gray-400"></i>
+                            <input type="password" required placeholder="••••••••" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-700 bg-transparent focus:outline-none focus:border-brand-tiffany" />
+                        </div>
+                    </div>
+
+                    <!-- Terms Authorization Checkbox -->
+                    <div class="pt-2">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" required class="mt-1 accent-brand-tiffany rounded" />
+                            <span class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                                I verify and agree to the <strong>Navongo's Bridge Terms of Service</strong>. I acknowledge a 5% retail marketplace optimization routing and standard technical transactional execution overhead mappings.
+                            </span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 mt-2 bg-brand-tiffany hover:bg-brand-tiffanyDark text-white font-bold rounded-xl transition duration-200 shadow-lg shadow-brand-tiffany/20 uppercase tracking-wider text-sm">
+                        Initialize Connection
+                    </button>
+                </form>
+
+                <!-- Federated OAuth Provider Blocks -->
+                <div class="relative my-6 text-center">
+                    <span class="absolute inset-x-0 h-px bg-gray-200 dark:bg-zinc-700 top-1/2 -z-10"></span>
+                    <span class="px-3 bg-white dark:bg-brand-darkcard text-xs text-gray-400 uppercase tracking-widest">Or Gateway Via</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="mockOAuth('Google')" class="flex items-center justify-center gap-2 py-2 border border-gray-200 dark:border-zinc-700 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-800 text-sm font-medium">
+                        <i data-lucide="chrome" class="w-4 h-4 text-red-500"></i> Google
+                    </button>
+                    <button onclick="mockOAuth('Apple')" class="flex items-center justify-center gap-2 py-2 border border-gray-200 dark:border-zinc-700 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-800 text-sm font-medium">
+                        <i data-lucide="apple" class="w-4 h-4 text-black dark:text-white"></i> Apple
+                    </button>
+                    <button onclick="mockOAuth('GitHub')" class="flex items-center justify-center gap-2 py-2 border border-gray-200 dark:border-zinc-700 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-800 text-sm font-medium">
+                        <i data-lucide="github" class="w-4 h-4 text-purple-500"></i> GitHub
+                    </button>
+                    <button onclick="mockOAuth('Microsoft')" class="flex items-center justify-center gap-2 py-2 border border-gray-200 dark:border-zinc-700 rounded-xl hover:bg-gray-50 dark:hover:bg-zinc-800 text-sm font-medium">
+                        <i data-lucide="terminal" class="w-4 h-4 text-blue-500"></i> Microsoft
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= GLOBAL HEADER MAIN NAVIGATION ================= -->
+    <header class="sticky top-0 z-40 glassmorphism border-b border-gray-200 dark:border-zinc-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo Design Layout with structural bridge graphic accentuation -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative bg-brand-grey dark:bg-white p-2.5 rounded-xl shadow-md">
+                    <i data-lucide="merge" class="w-6 h-6 text-brand-tiffany dark:text-brand-grey transform group-hover:rotate-12 transition"></i>
+                    <div class="absolute -bottom-1 left-1/4 right-1/4 h-1 bg-brand-tiffany rounded-full"></div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-black tracking-tight text-brand-grey dark:text-white">NAVONGO'S<span class="text-brand-tiffany">BRIDGE</span></span>
+                    <span class="text-[9px] uppercase tracking-widest text-brand-tiffany font-bold -mt-1">Dropship Unified Hub</span>
+                </div>
+            </a>
+
+            <!-- Universal Live Filter Search Input Component -->
+            <div class="hidden md:flex flex-1 max-w-md relative">
+                <input type="text" id="global-search" oninput="executeSearchFilter()" placeholder="Search unified index of Amazon, eBay, Jumia & Alibaba..." class="w-full bg-gray-100 dark:bg-zinc-800 pl-10 pr-4 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-tiffany dark:text-white" />
+                <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"></i>
+            </div>
+
+            <!-- Header Action Utilities Panel -->
+            <div class="flex items-center gap-4">
+                <!-- Dynamic Referral Link Activator Control -->
+                <button onclick="triggerReferralActivation()" class="hidden lg:flex items-center gap-2 px-3 py-1.5 bg-brand-tiffany/10 hover:bg-brand-tiffany/20 text-brand-tiffany text-xs font-bold rounded-lg border border-brand-tiffany/30 tracking-wide uppercase transition">
+                    <i data-lucide="gift" class="w-3.5 h-3.5"></i> Claim 10% Discount
+                </button>
+
+                <!-- Core Theme Persistent Toggle Engine -->
+                <button onclick="toggleColorSystemTheme()" class="p-2.5 rounded-xl bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-gray-300 hover:text-brand-tiffany" title="Switch Theme View">
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                </button>
+
+                <!-- Cart Metric Action Trigger Block -->
+                <button onclick="toggleCartDrawerVisibility(true)" class="relative p-2.5 rounded-xl bg-brand-grey text-white dark:bg-white dark:text-brand-grey hover:opacity-90 shadow-md">
+                    <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    <span id="cart-badge-count" class="absolute -top-1.5 -right-1.5 bg-brand-tiffany text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-brand-lightbg dark:border-brand-darkbg">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CORE APP VIEWPORT ================= -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+        
+        <!-- Platform Overview, Value Matrix Definition & Features Layout -->
+        <section class="grid lg:grid-cols-3 gap-8 items-center bg-white dark:bg-brand-darkcard p-8 rounded-3xl border border-gray-100 dark:border-zinc-800 shadow-xl shadow-gray-200/50 dark:shadow-none">
+            <div class="lg:col-span-1 space-y-4">
+                <div class="inline-block px-3 py-1 bg-brand-tiffany/10 text-brand-tiffany text-xs font-bold uppercase tracking-widest rounded-full">System Architecture Matrix</div>
+                <h1 class="text-3xl font-extrabold tracking-tight text-brand-grey dark:text-white sm:text-4xl">One Bridge. Four Ecosystems.</h1>
+                <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                    Navongo's Bridge seamlessly aggregates live data feeds across global pipelines, appending a standard 5% retail performance optimization framework. Source globally, deploy natively, settle securely.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2">
+                    <span class="px-3 py-1 bg-gray-100 dark:bg-zinc-800 text-xs font-semibold rounded-md border border-gray-200 dark:border-zinc-700">Amazon API Matrix</span>
+                    <span class="px-3 py-1 bg-gray-100 dark:bg-zinc-800 text-xs font-semibold rounded-md border border-gray-200 dark:border-zinc-700">eBay Server Pipe</span>
+                    <span class="px-3 py-1 bg-gray-100 dark:bg-zinc-800 text-xs font-semibold rounded-md border border-gray-200 dark:border-zinc-700">Jumia Logistics Link</span>
+                    <span class="px-3 py-1 bg-gray-100 dark:bg-zinc-800 text-xs font-semibold rounded-md border border-gray-200 dark:border-zinc-700">Alibaba Wholesale Web</span>
+                </div>
+            </div>
+
+            <!-- Comprehensive 20 Structural Enterprise Edge Point Vectors Matrix Layout -->
+            <div class="lg:col-span-2 border-t lg:border-t-0 lg:border-l border-gray-100 dark:border-zinc-800 pt-6 lg:pt-0 lg:pl-8">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-brand-tiffany mb-4 flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> 20 Foundational Architectural Platform Advantages
+                </h3>
+                <div class="grid sm:grid-cols-2 gap-3 max-h-[260px] overflow-y-auto pr-2">
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Unified cross-border cart aggregation array.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Dynamic automated 5% yield extraction engine.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Direct server-to-server data distribution.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Native localizations for East African mobile billing protocols.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Instant settlement routing via M-Pesa & Airtel Money.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Crypto wallet interfaces mapping settlement arrays directly.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Brokerage integrations targeting equity asset execution.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Persistent dark mode rendering environment options.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Real-time tracking of original vs optimization markup structures.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>High fidelity structural layout styling layers.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Automated programmatic 10% referral discount triggers.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Zero domestic customs friction routing patterns.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Scalable indexing processing overhead reduction mapping.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Aggregated luxury vendor filtering layout presets.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Asynchronous inventory refreshing validation checks.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Secure federated user session key state validations.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Optimized tracking dashboards for transparent order lifecycles.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Automated client congratulatory notification mechanics.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Multi-currency conversion logic integration nodes.</span></div>
+                    <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-tiffany flex-shrink-0 mt-0.5"></i> <span>Granular analytics processing configuration frameworks.</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Store Front Category Filters Architecture -->
+        <section class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-bold tracking-tight text-brand-grey dark:text-white flex items-center gap-2">
+                    <i data-lucide="layers" class="w-5 h-5 text-brand-tiffany"></i> Dynamic Index Directories
+                </h2>
+                <span class="text-xs text-gray-400 font-medium">Click categories to map subcategories</span>
+            </div>
+
+            <!-- Horizontal Scrollable Category Pills Framework Selection Menu Container -->
+            <div id="category-pills-container" class="flex items-center gap-2 overflow-x-auto pb-3 pt-1 scrollbar-thin">
+                <!-- Programmatically generated categories inserted here -->
+            </div>
+
+            <!-- Subcategory Component Track Links Line -->
+            <div id="subcategory-chips-container" class="flex flex-wrap gap-2 p-3 bg-gray-50 dark:bg-zinc-900 rounded-xl border border-gray-200/60 dark:border-zinc-800/80 min-h-[50px] items-center">
+                <!-- Subcategory chips dynamically updated here -->
+            </div>
+        </section>
+
+        <!-- Global Product Display Inventory Display Showcase System GRID Layout Matrix -->
+        <section class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 dark:border-zinc-800 pb-4">
+                <div>
+                    <h3 class="text-lg font-bold text-brand-grey dark:text-white">Unified Server Inventory Stock</h3>
+                    <p class="text-xs text-gray-400">All prices include automated 5% developer account routing injection</p>
+                </div>
+                <!-- Source Target Filters Configuration Tabs Row -->
+                <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-zinc-800 p-1 rounded-xl self-start">
+                    <button onclick="filterSourcePlatform('ALL')" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-brand-tiffany text-white shadow-sm">All Assets</button>
+                    <button onclick="filterSourcePlatform('Amazon')" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-brand-tiffany transition">Amazon</button>
+                    <button onclick="filterSourcePlatform('eBay')" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-brand-tiffany transition">eBay</button>
+                    <button onclick="filterSourcePlatform('Jumia')" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-brand-tiffany transition">Jumia</button>
+                    <button onclick="filterSourcePlatform('Alibaba')" class="platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-brand-tiffany transition">Alibaba</button>
+                </div>
+            </div>
+
+            <div id="product-inventory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Products dynamically rendered here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= RIGHT DRAWERS: SHOPPING CART MANAGEMENT AREA ================= -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300" onclick="toggleCartDrawerVisibility(false)">
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white dark:bg-brand-darkcard shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300" onclick="event.stopPropagation()">
+            <!-- Drawer Title -->
+            <div class="p-6 border-b border-gray-100 dark:border-zinc-800 flex items-center justify-between bg-brand-grey text-white">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="text-brand-tiffany"></i>
+                    <span class="font-bold tracking-tight">Your Pipeline Pipeline</span>
+                </div>
+                <button onclick="toggleCartDrawerVisibility(false)" class="p-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Dynamic Cart Items Collection Render Track List Wrapper -->
+            <div id="cart-items-collection-wrapper" class="p-6 flex-1 overflow-y-auto space-y-4">
+                <!-- Items populate dynamically -->
+            </div>
+
+            <!-- Real-time Cost Calculation Settlement Matrix Core Panel Block -->
+            <div class="p-6 bg-gray-50 dark:bg-zinc-900 border-t border-gray-100 dark:border-zinc-800 space-y-4">
+                <!-- Referral Code Section -->
+                <div class="flex gap-2">
+                    <input type="text" id="coupon-input-field" placeholder="Referral Code (e.g. NAVONGO10)" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-gray-200 dark:border-zinc-700 bg-transparent uppercase focus:outline-none focus:border-brand-tiffany dark:text-white" />
+                    <button onclick="applyDiscountCouponCode()" class="px-3 py-1.5 bg-brand-grey text-white dark:bg-zinc-800 dark:hover:bg-zinc-700 hover:bg-black text-xs font-bold rounded-lg transition uppercase tracking-wide">Apply</button>
+                </div>
+
+                <div class="space-y-2 text-xs">
+                    <div class="flex justify-between text-gray-500 dark:text-gray-400">
+                        <span>Original Provider Baseline Cost:</span>
+                        <span id="calc-base-subtotal">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-brand-tiffany font-medium">
+                        <span>Navongo's Bridge Optimization (5%):</span>
+                        <span id="calc-bridge-markup-pool">$0.00</span>
+                    </div>
+                    <div id="referral-discount-row" class="flex justify-between text-emerald-500 hidden font-medium">
+                        <span>Referral Code Discount (10%):</span>
+                        <span id="calc-referral-deduction">-$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-gray-500 dark:text-gray-400">
+                        <span>Estimated Gateway Transaction Fee:</span>
+                        <span id="calc-dynamic-gateway-tax" class="font-bold text-brand-grey dark:text-white">$0.00</span>
+                    </div>
+                    <div class="border-t border-gray-200 dark:border-zinc-700 pt-2 flex justify-between text-sm font-black text-brand-grey dark:text-white">
+                        <span>Aggregate Final Ledger Cost:</span>
+                        <span id="calc-final-aggregate-total">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- Open Settle Payment Accordion Container Panel Triggers Bar -->
+                <button onclick="expandActivePaymentBarLayout()" class="w-full py-3 bg-brand-tiffany hover:bg-brand-tiffanyDark text-white font-extrabold rounded-xl transition shadow-lg shadow-brand-tiffany/10 text-center tracking-wider uppercase text-xs flex items-center justify-center gap-2">
+                    <i data-lucide="credit-card" class="w-4 h-4"></i> Initialize Dynamic Payment Portal Bar
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= BOTTOM COLLAPSIBLE FLOATING PAYMENT SELECTION GATEWAY PORTAL BAR BAR ================= -->
+    <div id="collapsible-payment-bar" class="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-brand-darkcard border-t-2 border-brand-tiffany transform translate-y-full transition-transform duration-500 shadow-[0_-10px_25px_rgba(0,0,0,0.15)]">
+        <div class="max-w-7xl mx-auto px-4 py-4 space-y-4">
+            <!-- Header elements of settlement drawer bar interface component -->
+            <div class="flex items-center justify-between border-b border-gray-100 dark:border-zinc-800 pb-2">
+                <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-tiffany/10 text-brand-tiffany"><i data-lucide="shield-alert" class="w-3.5 h-3.5"></i></span>
+                    <div>
+                        <h4 class="text-sm font-black text-brand-grey dark:text-white uppercase tracking-wider">Universal Settlement Allocation Pipeline Router</h4>
+                        <p class="text-[10px] text-gray-400">Select payment terminal vector. Rates: standard payment rails map 2% system extraction fee. Cryptocurrencies & Stocks process 5% tracking allocations.</p>
+                    </div>
+                </div>
+                <button onclick="collapseActivePaymentBarLayout()" class="p-1.5 rounded-lg bg-gray-100 dark:bg-zinc-800 text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white">
+                    <i data-lucide="chevrons-down" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Dynamic Horizontal Grid Map Selection Array Vector Items Matrix row -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+                <button onclick="executePaymentModeSelection('mpesa', 0.02)" class="pay-method-node border border-gray-200 dark:border-zinc-700 p-2.5 rounded-xl flex flex-col items-center justify-center gap-1 hover:border-brand-tiffany bg-gray-50 dark:bg-zinc-900 group transition">
+                    <i data-lucide="smartphone" class="w-5 h-5 text-emerald-500 group-hover:scale-110 transition"></i>
+                    <span class="text-[11px] font-bold text-brand-grey dark:text-gray-200">M-Pesa (2%)</span>
+                </button>
+                <button onclick="executePaymentModeSelection('airtel', 0.02)" class="pay-method-node border border-gray-200 dark:border-zinc-700 p-2.5 rounded-xl flex flex-col items-center justify-center gap-1 hover:border-brand-tiffany bg-gray-50 dark:bg-zinc-900 group transition">
+                    <i data-lucide="phone-call" class="w-5 h-5 text-red-500 group-hover:scale-110 transition"></i>
+                    <span class="text-[11px] font-bold text-brand-grey dark:text-gray-200">Airtel Money (2%)</span>
+                </button>
+                <button onclick="executePaymentModeSelection('visa', 0.02)" class="pay-method-node border border-gray-200 dark:border-zinc-700 p-2.5 rounded-xl flex flex-col items-center justify-center gap-1 hover:border-brand-tiffany bg-gray-50 dark:bg-zinc-900 group transition">
+                    <i data-lucide="credit-card" class="w-5 h-5 text-blue-500 group-hover:scale-110 transition"></i>
+                    <span class="text-[11px] font-bold text-brand-grey dark:text-gray-200">Visa Card (2%)</span>
+                </button>
+                <button onclick="executePaymentModeSelection('mastercard', 0.02)" class="pay-method-node border border-gray-200 dark:border-zinc-700 p-2.5 rounded-xl flex flex-col items-center justify-center gap-1 hover:border-brand-tiffany bg-gray-50 dark:bg-zinc-900 group transition">
+                    <i data-lucide="wallet" class="w-5 h-5 text-orange-500 group-hover:scale-110 transition"></i>
+                    <span class="text-[11px] font-bold text-brand-grey dark:text-gray-200">Mastercard (2%)</span>
+                </button>
+                <button onclick="executePaymentModeSelection('paypal', 0.02)" class="pay-method-node border border-gray-200 dark:border-zinc-700 p-2.5 rounded-xl flex flex-col items-center justify-center gap-1 hover:border-brand-tiffany bg-gray-50 dark:bg-zinc-900 group transition">
+                    <i data-lucide="send" class="w-5 h-5 text-sky-600 group-hover:scale-110 transition"></i>
+                    <span class="text-[11px] font-bold text-brand-grey dark:text-gray-200">PayPal (2%)</span>
+                </button>
+                <button onclick="executePaymentModeSelection('crypto', 0.05)" class="pay-method-node border border-gray-200 dark:border-zinc-700 p-2.5 rounded-xl flex flex-col items-center justify-center gap-1 hover:border-brand-tiffany bg-gray-50 dark:bg-zinc-900 group transition">
+                    <i data-lucide="bitcoin" class="w-5 h-5 text-yellow-500 group-hover:scale-110 transition"></i>
+                    <span class="text-[11px] font-bold text-brand-grey dark:text-gray-200">Crypto (5%)</span>
+                </button>
+                <button onclick="executePaymentModeSelection('stocks', 0.05)" class="pay-method-node border border-gray-200 dark:border-zinc-700 p-2.5 rounded-xl flex flex-col items-center justify-center gap-1 hover:border-brand-tiffany bg-gray-50 dark:bg-zinc-900 group transition">
+                    <i data-lucide="trending-up" class="w-5 h-5 text-indigo-500 group-hover:scale-110 transition"></i>
+                    <span class="text-[11px] font-bold text-brand-grey dark:text-gray-200">Stocks / Equities (5%)</span>
+                </button>
+                <button onclick="executePaymentModeSelection('bank', 0.02)" class="pay-method-node border border-gray-200 dark:border-zinc-700 p-2.5 rounded-xl flex flex-col items-center justify-center gap-1 hover:border-brand-tiffany bg-gray-50 dark:bg-zinc-900 group transition">
+                    <i data-lucide="landmark" class="w-5 h-5 text-purple-600 group-hover:scale-110 transition"></i>
+                    <span class="text-[11px] font-bold text-brand-grey dark:text-gray-200">Bank Wire (2%)</span>
+                </button>
+            </div>
+
+            <!-- Contextual Specific Form Options Subpanels Layout Box -->
+            <div id="contextual-checkout-fields-box" class="p-4 bg-gray-50 dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 hidden">
+                <!-- Inner dynamically toggled target fields elements go here -->
+            </div>
+
+            <!-- Execution Action Confirmation Trigger Core Interface Block -->
+            <div class="flex items-center justify-between pt-2">
+                <div class="text-xs text-gray-400">
+                    Routing Channel Status: <span id="routing-channel-status-lbl" class="text-brand-tiffany font-bold">Awaiting Selection Array Parameter Matrix</span>
+                </div>
+                <button id="finalize-transaction-trigger-btn" disabled onclick="executeCoreCheckoutTransactionOrder()" class="px-6 py-2.5 bg-brand-grey text-white dark:bg-white dark:text-brand-grey font-black rounded-xl text-xs uppercase tracking-widest opacity-40 cursor-not-allowed transition hover:opacity-90">
+                    Authorize Pipeline Remittance
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================= FOOTER COMPONENT METRICS SYSTEM ================= -->
+    <footer class="bg-brand-grey text-gray-400 py-8 border-t border-zinc-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+            <div class="flex items-center justify-center gap-2 text-white">
+                <i data-lucide="merge" class="w-5 h-5 text-brand-tiffany"></i>
+                <span class="font-extrabold tracking-wider text-sm">NAVONGO'S <span class="text-brand-tiffany">BRIDGE</span></span>
+            </div>
+            <p class="text-xs max-w-xl mx-auto font-light leading-relaxed">
+                Navongo's Bridge platform operation operates real-time transaction processing. 5% product markup mappings route to developer primary settlement protocols instantly. All original server allocations settle directly asynchronously.
+            </p>
+            <div class="text-[10px] text-zinc-600 uppercase tracking-widest pt-2">
+                &copy; 2026 Navongo's Bridge Logistics Group. All Server Connections Verified Secure.
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ================= IMPLEMENTATION ARCHITECTURE COMPONENT SCRIPT CORE ================= -->
+    <script>
+        // ================= SIMULATED MOCK DATABASE STATE ENTITIES =================
+        const CATEGORIES_DATA_ARRAY = [
+            { id: "all", name: "Everything Matrix", icon: "box", subs: ["All Integrated Data Nodes"] },
+            { id: "luxury", name: "Fashion & Luxury", icon: "shirt", subs: ["Balenciaga", "Prada", "Gucci", "Louis Vuitton", "Versace", "Chanel", "Hermès", "Supreme", "Off-White", "Nike", "Adidas"] },
+            { id: "phones", name: "Smartphones & Mobile", icon: "smartphone", subs: ["iPhone", "Samsung Galaxy", "Google Pixel", "OnePlus", "Xiaomi", "OPPO"] },
+            { id: "laptops", name: "Laptops & Compute", icon: "laptop", subs: ["MacBook Pro", "Dell XPS", "HP Spectre", "Lenovo ThinkPad", "ASUS Vivobook"] },
+            { id: "audio", name: "Audio Ecosystems", icon: "headphones", subs: ["Sony Noise Cancelling", "Bose QuietComfort", "AirPods Max", "Sennheiser Matrix", "JBL Bass Pipe"] },
+            { id: "gaming", name: "Gaming Hardware", icon: "gamepad-2", subs: ["PlayStation 5 Pro", "Xbox Series X", "Nintendo Switch 2", "NVIDIA RTX Components"] },
+            { id: "appliances", name: "Home Appliances", icon: "tv", subs: ["Smart Refrigerators", "Induction Cooktops", "Dyson Vacuum Arrays", "Oven Components"] },
+            { id: "beauty", name: "Beauty & Skincare", icon: "sparkles", subs: ["Estée Lauder", "Fenty Beauty", "The Ordinary", "Fragrance Matrices"] },
+            { id: "sports", name: "Sports & Outdoors", icon: "activity", subs: ["Fitness Trackers", "Cardio Equipment", "Athletic Apparels", "Camping Matrix"] },
+            { id: "food", name: "Food & Consumables", icon: "utensils", subs: ["Gourmet Imports", "Organic Supplements", "Bulk Provisions", "Coffee Systems"] },
+            { id: "auto", name: "Automotive Parts", icon: "car", subs: ["Car Accessories", "Diagnostic Tool Arrays", "Tesla Modifications", "Lighting Systems"] },
+            { id: "books", name: "Books & Media", icon: "book-open", subs: ["Technical Literature", "E-Book Libraries", "Audiobooks", "Educational Manuals"] },
+            { id: "toys", name: "Toys & Hobbies", icon: "smile", subs: ["Collectible Figurines", "RC Drone Hardware", "Educational Kits", "Board Games"] },
+            { id: "tools", name: "Tools & Industrial", icon: "wrench", subs: ["Power Drill Drivers", "Laser Measurement Layouts", "Safety Equipments", "Hand Tools"] },
+            { id: "art", name: "Art & Decor", icon: "palette", subs: ["Gallery Wall Art", "Sculptural Accents", "Design Lighting", "Craft Frameworks"] },
+            { id: "pet", name: "Pet Supplies", icon: "heart", subs: ["Smart Pet Feeders", "Premium Nutrition Data", "Habitat Frameworks", "Grooming Tools"] },
+            { id: "travel", name: "Travel Systems", icon: "luggage", subs: ["Modular Luggage Sets", "Travel Tech Cases", "Comfort Framework Enclosures", "Accessories"] },
+            { id: "office", name: "Office Ergonomics", icon: "briefcase", subs: ["Ergonomic Desk Chairs", "Motorized Stand Desks", "Organization Layouts", "Stationery"] },
+            { id: "industrial", name: "Industrial Supply", icon: "factory", subs: ["Automation Modules", "Pneumatic Valves", "Electronic Testers", "Hardware Lots"] },
+            { id: "jewelry", name: "Fine Jewelry", icon: "gem", subs: ["Diamond Bands", "Solid Gold Chains", "Chronograph Watch Layouts", "Gemstone Settings"] }
+        ];
+
+        const PRODUCT_MASTER_INVENTORY = [
+            { id: 101, title: "Balenciaga Neo-Gothic Oversized Parka Shield", basePrice: 1200.00, platform: "Amazon", cat: "luxury", sub: "Balenciaga", img: "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=400&q=80" },
+            { id: 102, title: "Prada Galleria Saffiano Leather Document Briefcase", basePrice: 2400.00, platform: "eBay", cat: "luxury", sub: "Prada", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=400&q=80" },
+            { id: 103, title: "Gucci GG Supreme Monogram Travel Trunk Case", basePrice: 1850.00, platform: "Alibaba", cat: "luxury", sub: "Gucci", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=400&q=80" },
+            { id: 104, title: "Nike Air Max 95 Editorial Special Edition Matrix", basePrice: 180.00, platform: "Jumia", cat: "luxury", sub: "Nike", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" },
+            { id: 105, title: "iPhone 17 Pro Max Hyper-Titanium Structural Array", basePrice: 1199.00, platform: "Amazon", cat: "phones", sub: "iPhone", img: "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=400&q=80" },
+            { id: 106, title: "Samsung Galaxy S26 Ultra Space Telescope Array Camera", basePrice: 1299.00, platform: "eBay", cat: "phones", sub: "Samsung Galaxy", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=400&q=80" },
+            { id: 107, title: "ASUS Vivobook Pro Edition OLED Processing Array", basePrice: 899.00, platform: "Alibaba", cat: "laptops", sub: "ASUS Vivobook", img: "https://images.unsplash.com/photo-1496181130204-755241c24e30?auto=format&fit=crop&w=400&q=80" },
+            { id: 108, title: "Sony WH-1000XM6 Audio Silence Chamber Enclosure", basePrice: 349.00, platform: "Jumia", cat: "audio", sub: "Sony Noise Cancelling", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" }
+        ];
+
+        // ================= CORE RUNTIME SYSTEM STATE VARIABLE REGISTRIES =================
+        let SYSTEM_ACTIVE_USER = null;
+        let GLOBAL_SHOPPING_CART_ARRAY = [];
+        let GLOBAL_ACTIVE_CATEGORY_SELECTION = "all";
+        let GLOBAL_ACTIVE_PLATFORM_FILTER = "ALL";
+        let PROGRAMMATIC_ACTIVE_DISCOUNT_PERCENTAGE = 0.00; 
+        let ACTIVE_SELECTED_GATEWAY_METHOD = null;
+        let ACTIVE_SELECTED_GATEWAY_FEE_MULTIPLIER = 0.02;
+
+        // ================= CONTEXTUAL INITIALIZATION INTERFACES =================
+        window.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+            initializeGlobalCategoryPillsUI();
+            renderActiveInventoryGridUI();
+            evaluateSystemFinalCalculationTotals();
+        });
+
+        // ================= INTERACTIVE THEMING MECHANICS ENGINE =================
+        function toggleColorSystemTheme() {
+            const documentElementNode = document.documentElement;
+            if (documentElementNode.classList.contains("dark")) {
+                documentElementNode.classList.remove("dark");
+                localStorage.setItem("bridge-theme-config", "light");
+            } else {
+                documentElementNode.classList.add("dark");
+                localStorage.setItem("bridge-theme-config", "dark");
+            }
+        }
+        if (localStorage.getItem("bridge-theme-config") === "dark" || (!localStorage.getItem("bridge-theme-config") && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.classList.add("dark");
+        }
+
+        // ================= PROGRAMMATIC AUTH TRACK INTERFACES =================
+        function switchAuthTab(targetContextMode) {
+            const tabSignInBtn = document.getElementById("tab-signin");
+            const tabSignUpBtn = document.getElementById("tab-signup");
+            
+            if (targetContextMode === 'signin') {
+                tabSignInBtn.className = "w-1/2 pb-3 font-semibold text-center border-b-2 border-brand-tiffany text-brand-tiffany";
+                tabSignUpBtn.className = "w-1/2 pb-3 font-semibold text-center border-b-2 border-transparent text-gray-400 hover:text-brand-grey dark:hover:text-white";
+            } else {
+                tabSignUpBtn.className = "w-1/2 pb-3 font-semibold text-center border-b-2 border-brand-tiffany text-brand-tiffany";
+                tabSignInBtn.className = "w-1/2 pb-3 font-semibold text-center border-b-2 border-transparent text-gray-400 hover:text-brand-grey dark:hover:text-white";
+            }
+        }
+
+        function handleAuthSubmit(eventInstancePayload) {
+            eventInstancePayload.preventDefault();
+            bypassAuthorizationGateBarrier();
+        }
+
+        function mockOAuth(selectedNetworkOAuthProviderName) {
+            alert(`Initializing Federated OAuth Remote Context Secure Mapping Payload via: ${selectedNetworkOAuthProviderName}`);
+            bypassAuthorizationGateBarrier();
+        }
+
+        function bypassAuthorizationGateBarrier() {
+            SYSTEM_ACTIVE_USER = { status: "AUTHORIZED" };
+            document.getElementById("auth-gate").style.display = "none";
+            triggerCanvasConfettiExplosionCascade();
+        }
+
+        // ================= STORE FRONT DIRECTORY RENDER PIPELINES =================
+        function initializeGlobalCategoryPillsUI() {
+            const categoryPillsContainer = document.getElementById("category-pills-container");
+            categoryPillsContainer.innerHTML = "";
+
+            CATEGORIES_DATA_ARRAY.forEach(categoryNodeItem => {
+                const isSelectedNode = categoryNodeItem.id === GLOBAL_ACTIVE_CATEGORY_SELECTION;
+                const singlePillButtonElement = document.createElement("button");
+                singlePillButtonElement.className = `flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition ${
+                    isSelectedNode 
+                    ? "bg-brand-grey text-white dark:bg-white dark:text-brand-grey border-transparent shadow-sm" 
+                    : "bg-white dark:bg-brand-darkcard text-gray-600 dark:text-gray-300 border-gray-200 dark:border-zinc-800 hover:border-brand-tiffany"
+                }`;
+                singlePillButtonElement.onclick = () => updateActiveCategoryPipelineSelection(categoryNodeItem.id);
+                singlePillButtonElement.innerHTML = `<i data-lucide="${categoryNodeItem.icon}" class="w-3.5 h-3.5"></i> <span>${categoryNodeItem.name}</span>`;
+                categoryPillsContainer.appendChild(singlePillButtonElement);
+            });
+            lucide.createIcons();
+            refreshSubcategoryChipsLayoutLine();
+        }
+
+        function updateActiveCategoryPipelineSelection(targetCategoryIdValue) {
+            GLOBAL_ACTIVE_CATEGORY_SELECTION = targetCategoryIdValue;
+            initializeGlobalCategoryPillsUI();
+            renderActiveInventoryGridUI();
+        }
+
+        function refreshSubcategoryChipsLayoutLine() {
+            const subcategoryChipsContainer = document.getElementById("subcategory-chips-container");
+            subcategoryChipsContainer.innerHTML = "";
+            
+            const activeCategoryDataNode = CATEGORIES_DATA_ARRAY.find(node => node.id === GLOBAL_ACTIVE_CATEGORY_SELECTION);
+            if (activeCategoryDataNode && activeCategoryDataNode.subs) {
+                activeCategoryDataNode.subs.forEach(subcategoryStringName => {
+                    const trackingChipElementNode = document.createElement("span");
+                    trackingChipElementNode.className = "px-2.5 py-1 text-[11px] font-semibold bg-white dark:bg-brand-darkcard text-brand-tiffany rounded-lg border border-brand-tiffany/20 shadow-sm cursor-pointer hover:bg-brand-tiffany/5";
+                    trackingChipElementNode.innerText = subcategoryStringName;
+                    trackingChipElementNode.onclick = () => {
+                        document.getElementById("global-search").value = subcategoryStringName;
+                        executeSearchFilter();
+                    };
+                    subcategoryChipsContainer.appendChild(trackingChipElementNode);
+                });
+            }
+        }
+
+        // ================= SYSTEM INVENTORY LOGIC ENGINE =================
+        function renderActiveInventoryGridUI() {
+            const inventoryGridContainer = document.getElementById("product-inventory-grid");
+            inventoryGridContainer.innerHTML = "";
+
+            const inputSearchFilterStringValue = document.getElementById("global-search").value.toLowerCase().trim();
+
+            const finalProcessedFilteredProductsList = PRODUCT_MASTER_INVENTORY.filter(productItemNode => {
+                const mapsActiveCategory = GLOBAL_ACTIVE_CATEGORY_SELECTION === "all" || productItemNode.cat === GLOBAL_ACTIVE_CATEGORY_SELECTION;
+                const mapsActivePlatform = GLOBAL_ACTIVE_PLATFORM_FILTER === "ALL" || productItemNode.platform === GLOBAL_ACTIVE_PLATFORM_FILTER;
+                const mapsSearchToken = inputSearchFilterStringValue === "" || 
+                                        productItemNode.title.toLowerCase().includes(inputSearchFilterStringValue) || 
+                                        productItemNode.sub.toLowerCase().includes(inputSearchFilterStringValue);
+                return mapsActiveCategory && mapsActivePlatform && mapsSearchToken;
+            });
+
+            if (finalProcessedFilteredProductsList.length === 0) {
+                inventoryGridContainer.innerHTML = `
+                    <div class="col-span-full py-12 text-center space-y-2">
+                        <i data-lucide="package-search" class="w-8 h-8 text-gray-400 mx-auto"></i>
+                        <p class="text-xs text-gray-400 font-medium">No system products match the active filter pipeline metrics.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            finalProcessedFilteredProductsList.forEach(productItemNode => {
+                // Programmatic 5% optimization addition added directly to client facing price calculation
+                const pricingYieldMarkupSum = productItemNode.basePrice * 0.05;
+                const totalOptimizedClientPrice = productItemNode.basePrice + pricingYieldMarkupSum;
+
+                const singleProductCardElement = document.createElement("div");
+                singleProductCardElement.className = "bg-white dark:bg-brand-darkcard rounded-2xl border border-gray-100 dark:border-zinc-800 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group";
+                
+                singleProductCardElement.innerHTML = `
+                    <div class="relative bg-gray-100 dark:bg-zinc-900 aspect-square overflow-hidden">
+                        <img src="${productItemNode.img}" alt="${productItemNode.title}" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-500" />
+                        <span class="absolute top-2 left-2 px-2 py-1 text-[10px] font-black text-white bg-brand-grey dark:bg-zinc-800 rounded-md tracking-wider uppercase">${productItemNode.platform} Server Link</span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                        <div class="space-y-1">
+                            <span class="text-[10px] font-bold text-brand-tiffany uppercase tracking-wider">${productItemNode.sub}</span>
+                            <h4 class="text-xs font-bold text-brand-grey dark:text-white line-clamp-2">${productItemNode.title}</h4>
+                        </div>
+                        <div class="pt-2 flex items-center justify-between border-t border-gray-50 dark:border-zinc-900">
+                            <div class="flex flex-col">
+                                <span class="text-xs text-gray-400 line-through font-light">$${(productItemNode.basePrice).toFixed(2)}</span>
+                                <span class="text-sm font-black text-brand-grey dark:text-white">$${totalOptimizedClientPrice.toFixed(2)}</span>
+                            </div>
+                            <button onclick="appendProductToShoppingCartArray(${productItemNode.id})" class="p-2 rounded-xl bg-brand-tiffany/10 hover:bg-brand-tiffany text-brand-tiffany hover:text-white transition shadow-sm" title="Route to Cart Array">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                inventoryGridContainer.appendChild(singleProductCardElement);
+            });
+            lucide.createIcons();
+        }
+
+        function filterSourcePlatform(targetPlatformIdString) {
+            GLOBAL_ACTIVE_PLATFORM_FILTER = targetPlatformIdString;
+            const filterButtonsList = document.querySelectorAll(".platform-filter-btn");
+            filterButtonsList.forEach(buttonElementNode => {
+                if(buttonElementNode.innerText.toLowerCase().includes(targetPlatformIdString.toLowerCase())) {
+                    buttonElementNode.className = "platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-brand-tiffany text-white shadow-sm";
+                } else {
+                    buttonElementNode.className = "platform-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-brand-tiffany transition";
+                }
+            });
+            renderActiveInventoryGridUI();
+        }
+
+        function executeSearchFilter() {
+            renderActiveInventoryGridUI();
+        }
+
+        // ================= SHOPPING CART UTILITIES PROCESSING =================
+        function toggleCartDrawerVisibility(forceBooleanStateValue) {
+            const overlayDrawerNode = document.getElementById("cart-drawer-overlay");
+            const drawerContentWrapperNode = overlayDrawerNode.querySelector("div");
+            
+            if (forceBooleanStateValue) {
+                overlayDrawerNode.classList.remove("opacity-0", "pointer-events-none");
+                drawerContentWrapperNode.classList.remove("translate-x-full");
+            } else {
+                overlayDrawerNode.classList.add("opacity-0", "pointer-events-none");
+                drawerContentWrapperNode.classList.add("translate-x-full");
+            }
+        }
+
+        function appendProductToShoppingCartArray(productIdToAppend) {
+            const referenceProductDataMatch = PRODUCT_MASTER_INVENTORY.find(item => item.id === productIdToAppend);
+            if (!referenceProductDataMatch) return;
+
+            const preExistingCartItemMatch = GLOBAL_SHOPPING_CART_ARRAY.find(item => item.product.id === productIdToAppend);
+            if (preExistingCartItemMatch) {
+                preExistingCartItemMatch.quantity += 1;
+            } else {
+                GLOBAL_SHOPPING_CART_ARRAY.push({ product: referenceProductDataMatch, quantity: 1 });
+            }
+
+            refreshShoppingCartViewBadgeCounter();
+            renderActiveShoppingCartItemsList();
+            evaluateSystemFinalCalculationTotals();
+            toggleCartDrawerVisibility(true);
+        }
+
+        function modifyCartItemQuantityValue(productIdTarget, absoluteQuantityDelta) {
+            const correspondingCartItemDataNode = GLOBAL_SHOPPING_CART_ARRAY.find(item => item.product.id === productIdTarget);
+            if (!correspondingCartItemDataNode) return;
+
+            correspondingCartItemDataNode.quantity += absoluteQuantityDelta;
+            if (correspondingCartItemDataNode.quantity <= 0) {
+                GLOBAL_SHOPPING_CART_ARRAY = GLOBAL_SHOPPING_CART_ARRAY.filter(item => item.product.id !== productIdTarget);
+            }
+
+            refreshShoppingCartViewBadgeCounter();
+            renderActiveShoppingCartItemsList();
+            evaluateSystemFinalCalculationTotals();
+        }
+
+        function refreshShoppingCartViewBadgeCounter() {
+            const runningAccumulatedCountSum = GLOBAL_SHOPPING_CART_ARRAY.reduce((acc, current) => acc + current.quantity, 0);
+            document.getElementById("cart-badge-count").innerText = runningAccumulatedCountSum;
+        }
+
+        function renderActiveShoppingCartItemsList() {
+            const itemsCollectionContainerNode = document.getElementById("cart-items-collection-wrapper");
+            itemsCollectionContainerNode.innerHTML = "";
+
+            if (GLOBAL_SHOPPING_CART_ARRAY.length === 0) {
+                itemsCollectionContainerNode.innerHTML = `
+                    <div class="py-12 text-center space-y-2">
+                        <i data-lucide="shopping-cart" class="w-8 h-8 text-gray-300 mx-auto"></i>
+                        <p class="text-xs text-gray-400">Your network pipeline payload allocation list is empty.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            GLOBAL_SHOPPING_CART_ARRAY.forEach(cartItemNodeInstance => {
+                const targetBasePrice = cartItemNodeInstance.product.basePrice;
+                const markupAdjustmentAddedCost = targetBasePrice * 0.05;
+                const clientCalculatedPriceUnit = targetBasePrice + markupAdjustmentAddedCost;
+
+                const singleItemRowElement = document.createElement("div");
+                singleItemRowElement.className = "flex items-center gap-3 bg-gray-50 dark:bg-zinc-900 p-3 rounded-xl border border-gray-100 dark:border-zinc-800/60";
+                
+                singleItemRowElement.innerHTML = `
+                    <img src="${cartItemNodeInstance.product.img}" class="w-12 h-12 object-cover rounded-lg bg-gray-200" />
+                    <div class="flex-1 space-y-0.5">
+                        <h5 class="text-xs font-bold text-brand-grey dark:text-white line-clamp-1">${cartItemNodeInstance.product.title}</h5>
+                        <p class="text-[10px] text-gray-400 uppercase tracking-widest">${cartItemNodeInstance.product.platform} Link</p>
+                        <span class="text-xs font-black text-brand-grey dark:text-white">$${(clientCalculatedPriceUnit * cartItemNodeInstance.quantity).toFixed(2)}</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white dark:bg-brand-darkcard rounded-lg border border-gray-100 dark:border-zinc-800 px-1.5 py-1">
+                        <button onclick="modifyCartItemQuantityValue(${cartItemNodeInstance.product.id}, -1)" class="text-gray-400 hover:text-brand-grey dark:hover:text-white"><i data-lucide="minus" class="w-3 h-3"></i></button>
+                        <span class="text-xs font-bold px-1 min-w-[12px] text-center">${cartItemNodeInstance.quantity}</span>
+                        <button onclick="modifyCartItemQuantityValue(${cartItemNodeInstance.product.id}, 1)" class="text-gray-400 hover:text-brand-grey dark:hover:text-white"><i data-lucide="plus" class="w-3 h-3"></i></button>
+                    </div>
+                `;
+                itemsCollectionContainerNode.appendChild(singleItemRowElement);
+            });
+            lucide.createIcons();
+        }
+
+        // ================= PROMO & DISCOUNT COUPON MECHANICS =================
+        function triggerReferralActivation() {
+            document.getElementById("coupon-input-field").value = "NAVONGO10";
+            applyDiscountCouponCode();
+            alert("Referral code active mapping loaded: 10% calculation discount rule primed on your initial asset payload execution request.");
+        }
+
+        function applyDiscountCouponCode() {
+            const inputFieldValueString = document.getElementById("coupon-input-field").value.trim().toUpperCase();
+            if (inputFieldValueString === "NAVONGO10") {
+                PROGRAMMATIC_ACTIVE_DISCOUNT_PERCENTAGE = 0.10;
+                document.getElementById("referral-discount-row").classList.remove("hidden");
+            } else {
+                PROGRAMMATIC_ACTIVE_DISCOUNT_PERCENTAGE = 0.00;
+                document.getElementById("referral-discount-row").classList.add("hidden");
+                if(inputFieldValueString !== "") alert("Invalid or non-matching referral token pipeline index entry.");
+            }
+            evaluateSystemFinalCalculationTotals();
+        }
+
+        // ================= DYNAMIC FEE SETTIEMENT CALCULATOR CALCULATIONS =================
+        function evaluateSystemFinalCalculationTotals() {
+            let totalCumulativeOriginalServerBaseCost = 0;
+            let totalCumulativeBridgeMarkupSurplus = 0;
+
+            GLOBAL_SHOPPING_CART_ARRAY.forEach(cartItemNode => {
+                const itemBaseCost = cartItemNode.product.basePrice * cartItemNode.quantity;
+                const itemMarkupSurplus = (cartItemNode.product.basePrice * 0.05) * cartItemNode.quantity;
+                
+                totalCumulativeOriginalServerBaseCost += itemBaseCost;
+                totalCumulativeBridgeMarkupSurplus += itemMarkupSurplus;
+            });
+
+            const currentClientBaseSubtotalValue = totalCumulativeOriginalServerBaseCost + totalCumulativeBridgeMarkupSurplus;
+            
+            // Apply referral reduction rule directly on total retail value mapping
+            const appliedReferralDeductionAmount = currentClientBaseSubtotalValue * PROGRAMMATIC_ACTIVE_DISCOUNT_PERCENTAGE;
+            const subtotalAfterDeductionPool = currentClientBaseSubtotalValue - appliedReferralDeductionAmount;
+            
+            // Calculate specific processing channel percentage overhead allocations
+            const dynamicProcessingGatewayTaxAmount = subtotalAfterDeductionPool * ACTIVE_SELECTED_GATEWAY_FEE_MULTIPLIER;
+            const ultimateCalculatedAggregateLedgerTotal = subtotalAfterDeductionPool + dynamicProcessingGatewayTaxAmount;
+
+            // Sync visual text node readouts
+            document.getElementById("calc-base-subtotal").innerText = `$${totalCumulativeOriginalServerBaseCost.toFixed(2)}`;
+            document.getElementById("calc-bridge-markup-pool").innerText = `$${totalCumulativeBridgeMarkupSurplus.toFixed(2)}`;
+            document.getElementById("calc-referral-deduction").innerText = `-$${appliedReferralDeductionAmount.toFixed(2)}`;
+            document.getElementById("calc-dynamic-gateway-tax").innerText = `$${dynamicProcessingGatewayTaxAmount.toFixed(2)} (${(ACTIVE_SELECTED_GATEWAY_FEE_MULTIPLIER * 100).toFixed(0)}%)`;
+            document.getElementById("calc-final-aggregate-total").innerText = `$${ultimateCalculatedAggregateLedgerTotal.toFixed(2)}`;
+        }
+
+        // ================= UNIVERSAL PORTAL PAYMENT BAR CONTROLS =================
+        function expandActivePaymentBarLayout() {
+            if (GLOBAL_SHOPPING_CART_ARRAY.length === 0) {
+                alert("Please add processing items to the channel grid inventory array before payment initialization sequence mapping.");
+                return;
+            }
+            document.getElementById("collapsible-payment-bar").classList.remove("translate-y-full");
+        }
+
+        function collapseActivePaymentBarLayout() {
+            document.getElementById("collapsible-payment-bar").classList.add("translate-y-full");
+        }
+
+        function executePaymentModeSelection(paymentMethodKeyId, calculatedTargetOverheadFeeRate) {
+            ACTIVE_SELECTED_GATEWAY_METHOD = paymentMethodKeyId;
+            ACTIVE_SELECTED_GATEWAY_FEE_MULTIPLIER = calculatedTargetOverheadFeeRate;
+
+            // Reset visual active highlight parameters around choices collection array 
+            const paymentChoiceNodesList = document.querySelectorAll(".pay-method-node");
+            paymentChoiceNodesList.forEach(node => node.classList.remove("border-brand-tiffany", "bg-brand-tiffany/5"));
+
+            const activeTriggeredEventSourceNode = event.currentTarget;
+            activeTriggeredEventSourceNode.classList.add("border-brand-tiffany", "bg-brand-tiffany/5");
+
+            // Build dynamic text subpanel content layout definitions inside the dynamic box context element area
+            const fieldsContainerBoxElement = document.getElementById("contextual-checkout-fields-box");
+            fieldsContainerBoxElement.classList.remove("hidden");
+
+            let generatedInnerFieldsHTMLPayload = "";
+            const formattedMethodNameStringCaps = paymentMethodKeyId.toUpperCase();
+
+            if (paymentMethodKeyId === 'mpesa' || paymentMethodKeyId === 'airtel') {
+                generatedInnerFieldsHTMLPayload = `
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Target Mobile Account Number</label>
+                            <input type="tel" placeholder="0712345678" class="w-full px-3 py-2 bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-zinc-700 text-xs rounded-lg focus:outline-none focus:border-brand-tiffany dark:text-white" />
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">STK Push Verification Request Channel</label>
+                            <span class="text-xs text-brand-tiffany font-medium block pt-2"><i class="inline-block w-3 h-3 border border-brand-tiffany border-t-transparent animate-spin rounded-full mr-1"></i> Triggering SIM Toolkit Handshake Protocol</span>
+                        </div>
+                    </div>
+                `;
+            } else if (paymentMethodKeyId === 'visa' || paymentMethodKeyId === 'mastercard') {
+                generatedInnerFieldsHTMLPayload = `
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="col-span-full">
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">PAN Card Number</label>
+                            <input type="text" placeholder="4000 1234 5678 9010" class="w-full px-3 py-2 bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-zinc-700 text-xs rounded-lg focus:outline-none focus:border-brand-tiffany dark:text-white" />
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Expiration End Date</label>
+                            <input type="text" placeholder="MM / YY" class="w-full px-3 py-2 bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-zinc-700 text-xs rounded-lg focus:outline-none focus:border-brand-tiffany dark:text-white" />
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">CVV Security Code</label>
+                            <input type="text" placeholder="000" class="w-full px-3 py-2 bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-zinc-700 text-xs rounded-lg focus:outline-none focus:border-brand-tiffany dark:text-white" />
+                        </div>
+                    </div>
+                `;
+            } else if (paymentMethodKeyId === 'crypto') {
+                generatedInnerFieldsHTMLPayload = `
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Navongo Primary Multi-Chain Ledger Deposit Node</label>
+                        <div class="flex items-center gap-2 p-2 bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-zinc-700 rounded-xl">
+                            <code class="text-[10px] text-brand-tiffany select-all truncate block flex-1 font-mono">0x71C369134377b4481601f3B93848419619619b02</code>
+                            <span class="text-[9px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 text-gray-400 rounded uppercase font-bold">Copy Node</span>
+                        </div>
+                        <span class="text-[9px] text-amber-500 block">⚠️ Note: 5% system processing fee calculation rules apply. 5% allocated to automated network assets buyback index.</span>
+                    </div>
+                `;
+            } else if (paymentMethodKeyId === 'stocks') {
+                generatedInnerFieldsHTMLPayload = `
+                    <div class="space-y-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Brokerage Connection Verification Identity Key</label>
+                        <input type="text" placeholder="EQUITY-ROBINHOOD-SECURE-KEY-ID" class="w-full px-3 py-2 bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-zinc-700 text-xs rounded-lg focus:outline-none focus:border-brand-tiffany font-mono dark:text-white" />
+                        <span class="text-[9px] text-indigo-400 block">Fractional share liquidations mapping pipeline handles 5% direct processing distribution mapping.</span>
+                    </div>
+                `;
+            } else {
+                generatedInnerFieldsHTMLPayload = `
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Unified Channel Interface Input Parameter</label>
+                        <input type="text" placeholder="Routing details entry configuration parameter..." class="w-full px-3 py-2 bg-white dark:bg-brand-darkcard border border-gray-200 dark:border-zinc-700 text-xs rounded-lg focus:outline-none focus:border-brand-tiffany dark:text-white" />
+                    </div>
+                `;
+            }
+
+            fieldsContainerBoxElement.innerHTML = generatedInnerFieldsHTMLPayload;
+
+            // Activate confirmation controls validation triggers
+            document.getElementById("routing-channel-status-lbl").innerText = `Channel Linked via ${formattedMethodNameStringCaps}. Base calculation values updated.`;
+            
+            const submitTransactionBtnNode = document.getElementById("finalize-transaction-trigger-btn");
+            submitTransactionBtnNode.removeAttribute("disabled");
+            submitTransactionBtnNode.classList.remove("opacity-40", "cursor-not-allowed");
+            submitTransactionBtnNode.classList.add("bg-brand-tiffany");
+
+            evaluateSystemFinalCalculationTotals();
+        }
+
+        function executeCoreCheckoutTransactionOrder() {
+            collapseActivePaymentBarLayout();
+            toggleCartDrawerVisibility(false);
+            
+            // Empty transaction cart registry array
+            GLOBAL_SHOPPING_CART_ARRAY = [];
+            refreshShoppingCartViewBadgeCounter();
+            renderActiveShoppingCartItemsList();
+            evaluateSystemFinalCalculationTotals();
+
+            // Trigger visual celebratory reward
+            triggerCanvasConfettiExplosionCascade();
+            
+            alert("Congratulations! Your pipeline request orders have been processed and distributed directly to target vendor servers. Navongo's Bridge optimization Markups successfully routed.");
+        }
+
+        // ================= HIGH VISIBILITY CONFETTI VISUAL SYSTEM ENGINE =================
+        function triggerCanvasConfettiExplosionCascade() {
+            const canvasElementNode = document.getElementById("confetti-canvas");
+            const canvasRendering2DContext = canvasElementNode.getContext("2d");
+            
+            canvasElementNode.style.display = "block";
+            let windowWidthMeasurement = canvasElementNode.width = window.innerWidth;
+            let windowHeightMeasurement = canvasElementNode.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                windowWidthMeasurement = canvasElementNode.width = window.innerWidth;
+                windowHeightMeasurement = canvasElementNode.height = window.innerHeight;
+            });
+
+            const particlesCollectionArr = [];
+            const configurationColorsArray = ["#00A896", "#2D3134", "#FFFFFF", "#7DD3FC", "#F43F5E"];
+
+            for (let i = 0; i < 120; i++) {
+                particlesCollectionArr.push({
+                    x: Math.random() * windowWidthMeasurement,
+                    y: Math.random() * windowHeightMeasurement - windowHeightMeasurement,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * windowHeightMeasurement,
+                    color: configurationColorsArray[Math.floor(Math.random() * configurationColorsArray.length)],
+                    tilt: Math.random() * 10 - 5,
+                    tiltAngleIncremental: Math.random() * 0.07 + 0.02,
+                    tiltAngle: 0
+                });
+            }
+
+            let frameCountTicker = 0;
+            function drawConfettiStepAnimationFrameLoop() {
+                canvasRendering2DContext.clearRect(0, 0, windowWidthMeasurement, windowHeightMeasurement);
+                
+                particlesCollectionArr.forEach((p, index) => {
+                    p.tiltAngle += p.tiltAngleIncremental;
+                    p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                    p.tilt = Math.sin(p.tiltAngle - index / 3) * 15;
+
+                    canvasRendering2DContext.beginPath();
+                    canvasRendering2DContext.lineWidth = p.r;
+                    canvasRendering2DContext.strokeStyle = p.color;
+                    canvasRendering2DContext.moveTo(p.x + p.tilt + p.r / 2, p.y);
+                    canvasRendering2DContext.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+                    canvasRendering2DContext.stroke();
+                });
+
+                frameCountTicker++;
+                if (frameCountTicker < 150) {
+                    requestAnimationFrame(drawConfettiStepAnimationFrameLoop);
+                } else {
+                    canvasElementNode.style.display = "none";
+                    canvasRendering2DContext.clearRect(0, 0, windowWidthMeasurement, windowHeightMeasurement);
+                }
+            }
+            drawConfettiStepAnimationFrameLoop();
+        }
+    </script>
+</body>
+</html>
